@@ -1,0 +1,23 @@
+feedparser>=6.0.11
+trafilatura>=1.9.0
+requests>=2.32.3
+rich>=13.7.1
+python-dateutil>=2.9.0.post0
+rapidfuzz>=3.9.4
+python-dotenv>=1.0.1
+PyYAML>=6.0.1
+sqlite-utils>=3.36
+# Optional for enhanced sources
+praw>=7.7.1
+# For LLM - use openai or any compatible
+openai>=1.30.0
+# For delivery
+python-telegram-bot>=21.4
+slack-sdk>=3.27.0
+# For email
+smtplib  # stdlib
+# Dev / extras
+pydantic>=2.7.1
+tenacity>=8.3.0
+lxml>=5.2.2
+beautifulsoup4>=4.12.3

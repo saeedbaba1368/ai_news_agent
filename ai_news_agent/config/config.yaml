@@ -1,0 +1,97 @@
+# AI News Agent Configuration
+general:
+  max_articles_per_run: 50
+  lookback_hours: 24
+  min_score: 6  # Minimum LLM relevance score (1-10)
+  keywords:
+    - AI
+    - "Artificial Intelligence"
+    - LLM
+    - "Large Language Model"
+    - "Machine Learning"
+    - "Deep Learning"
+    - GPT
+    - Claude
+    - Gemini
+    - Llama
+    - "Neural Network"
+    - Transformer
+    - "Generative AI"
+    - OpenAI
+    - Anthropic
+    - "AI Agent"
+    - "AI Research"
+    - arxiv
+    - "foundation model"
+    - multimodal
+    - "AI ethics"
+    - "AI safety"
+
+sources:
+  google_news:
+    enabled: true
+    rss_url: "https://news.google.com/rss/search?q=AI+OR+LLM+OR+%22machine+learning%22+OR+%22artificial+intelligence%22&hl=en-US&gl=US&ceid=US:en"
+    limit: 30
+  newsapi:
+    enabled: false
+    api_key_env: "NEWSAPI_KEY"
+    query: "AI OR LLM OR \"artificial intelligence\" OR \"machine learning\""
+    limit: 20
+    language: "en"
+  gnews:
+    enabled: false
+    api_key_env: "GNEWS_API_KEY"
+    query: "AI OR LLM"
+    limit: 20
+  hacker_news:
+    enabled: true
+    limit: 25
+    # HN top stories filtered for tech/AI
+  reddit:
+    enabled: true
+    subreddits:
+      - MachineLearning
+      - artificial
+      - LocalLLaMA
+      - singularity
+      - OpenAI
+    limit_per_sub: 10
+    # Uses RSS where possible, else requires PRAW
+  arxiv:
+    enabled: true
+    categories:
+      - cs.AI
+      - cs.LG
+      - cs.CL
+      - stat.ML
+    limit: 15
+
+storage:
+  db_path: "data/news.db"
+  dedup_days: 7  # How long to keep history for dedup
+
+pipeline:
+  batch_size: 10
+  use_llm: true
+  llm_model: "gpt-4o-mini"  # or gpt-3.5-turbo, etc.
+  llm_timeout: 60
+  # LLM provider can be openai, or other compatible
+
+delivery:
+  console:
+    enabled: true
+  slack:
+    enabled: false
+    webhook_url_env: "SLACK_WEBHOOK_URL"
+  telegram:
+    enabled: false
+    bot_token_env: "TELEGRAM_BOT_TOKEN"
+    chat_id_env: "TELEGRAM_CHAT_ID"
+  email:
+    enabled: false
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    from_email_env: "EMAIL_FROM"
+    to_email_env: "EMAIL_TO"
+    username_env: "EMAIL_USERNAME"
+    password_env: "EMAIL_PASSWORD"
